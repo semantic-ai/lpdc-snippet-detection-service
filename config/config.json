@@ -1,0 +1,34 @@
+{
+  "segmentation": {
+    "llm": {
+      "provider": "mistralai",
+      "model_name": "mistral-medium-3.5",
+      "base_url": "https://api.mistral.ai/v1",
+      "temperature": 0.1
+    },
+    "targets": {
+      "lpdc-instance": {
+        "uri": "http://lblod.data.gift/id/shape-ner/configs/lpdc-instance",
+        "label": "LPDC public service instance fields in a decision",
+        "prefixes": "PREFIX besluit: <http://data.vlaanderen.be/ns/besluit#>",
+        "target_filter": "{ ?target a besluit:Besluit . } UNION { ?target a besluit:Artikel . }",
+        "text_predicate": "http://www.w3.org/ns/prov#value",
+        "shape_path": "/config/shapes/instantie-shape.ttl",
+        "example_text_path": "/config/examples/lpdc-lievegem-example.txt",
+        "example_answer_path": "/config/examples/lpdc-lievegem-example.json",
+        "placeholders": true
+      },
+      "lpdc-source-document": {
+        "uri": "http://lblod.data.gift/id/shape-ner/configs/lpdc-source-document",
+        "label": "LPDC public service instance fields in an uploaded source document",
+        "prefixes": "PREFIX lpdc: <http://data.lblod.info/vocabularies/lpdc/>",
+        "target_filter": "?target a lpdc:SourceDocument .",
+        "text_predicate": "http://data.lblod.info/vocabularies/lpdc/extractedHtml",
+        "shape_path": "/config/shapes/instantie-shape.ttl",
+        "example_text_path": "/config/examples/lpdc-lievegem-example.txt",
+        "example_answer_path": "/config/examples/lpdc-lievegem-example.json",
+        "placeholders": true
+      }
+    }
+  }
+}

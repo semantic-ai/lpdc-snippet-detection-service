@@ -1,0 +1,48 @@
+services:
+  shape-ner-service:
+    build:
+      context: .
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp=unconfined
+    command: >
+      python -m debugpy --listen 0.0.0.0:5678 -m flask --app web.py run
+      --host 0.0.0.0 --port 80
+    ports:
+      - "8086:80"
+      - "5678:5678"
+      - "5679:5679" # debugpy for tests, see .vscode/launch.json
+    networks:
+      app-lpdc-digitaal-loket_default:
+        aliases:
+          - shape-ner-service
+    environment:
+      MODE: "development"
+      TARGET_GRAPH: http://mu.semte.ch/graphs/harvesting
+      JOB_GRAPH: http://mu.semte.ch/graphs/harvesting
+      DATA_CONTAINER_GRAPH: http://mu.semte.ch/graphs/harvesting
+      HARVEST_COLLECTIONS_GRAPH: http://mu.semte.ch/graphs/harvesting
+      REMOTE_OBJECT_GRAPH: http://mu.semte.ch/graphs/harvesting
+      FILES_GRAPH: http://mu.semte.ch/graphs/harvesting
+      OPARL_TEMP_GRAPH: http://mu.semte.ch/graphs/harvesting
+      OSLO_TEMP_GRAPH: http://mu.semte.ch/graphs/harvesting
+
+      PUBLICATION_GRAPH: http://mu.semte.ch/graphs/public/pdf
+      EXPRESSIONS_GRAPH: http://mu.semte.ch/graphs/public/pdf
+      WORKS_GRAPH: http://mu.semte.ch/graphs/public/pdf
+      MANIFESTATIONS_GRAPH: http://mu.semte.ch/graphs/public/pdf
+      AI_GRAPH: http://mu.semte.ch/graphs/public/pdf
+      ALLOW_MU_AUTH_SUDO: true
+      CONFIG_PATH: /config/config.json
+      COMPOSE_FILE: /tmp/docker-compose.yaml
+      COMPOSE_SERVICE: shape-ner-service
+    restart: no
+    volumes:
+      - ./:/app
+      - ./config:/config:ro
+      - ./docker-compose.yaml:/tmp/docker-compose.yaml
+
+networks:
+  app-lpdc-digitaal-loket_default:
+    external: true
